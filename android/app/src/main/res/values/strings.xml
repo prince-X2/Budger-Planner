@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Budget tracker</string>
+    <string name="title_activity_main">Budget tracker</string>
+    <string name="package_name">com.budgettract.app</string>
+    <string name="custom_url_scheme">com.budgettract.app</string>
+</resources>

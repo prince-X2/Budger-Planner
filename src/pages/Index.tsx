@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import { BudgetProvider } from '@/context/BudgetContext';
 import Header from '@/components/Header';
-import FilterSection from '@/components/FilterSection';
 import Summary from '@/components/Summary';
 import TransactionList from '@/components/TransactionList';
 import TransactionForm from '@/components/TransactionForm';
@@ -16,14 +15,9 @@ import {
   DialogTrigger,
   DialogClose
 } from "@/components/ui/dialog";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Plus, Wallet, HandCoins, Filter } from 'lucide-react';
-import LendingForm from '@/components/LendingForm';
-import LendingList from '@/components/LendingList';
+import { Plus } from 'lucide-react';
 
 const Index = () => {
-  const [activeTab, setActiveTab] = useState<"transactions" | "lending">("transactions");
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   
   return (
@@ -33,59 +27,10 @@ const Index = () => {
           <Header />
           
           <main className="space-y-6 mt-2">
-            {/* Summary section with tabs */}
-            <Tabs 
-              defaultValue="transactions" 
-              value={activeTab}
-              onValueChange={(value) => setActiveTab(value as "transactions" | "lending")} 
-              className="w-full"
-            >
-              <TabsList className="grid w-full grid-cols-2 mb-6">
-                <TabsTrigger value="transactions" className="flex items-center gap-2">
-                  <Wallet className="h-4 w-4" />
-                  <span>Budget Summary</span>
-                </TabsTrigger>
-                <TabsTrigger value="lending" className="flex items-center gap-2">
-                  <HandCoins className="h-4 w-4" />
-                  <span>Lending Summary</span>
-                </TabsTrigger>
-              </TabsList>
-              
-              {/* Tab content */}
-              <TabsContent value="transactions">
-                <Summary className="mt-4" type="transactions" />
-              </TabsContent>
-              <TabsContent value="lending">
-                <Summary className="mt-4" type="lending" />
-              </TabsContent>
-            </Tabs>
+            {/* Summary section */}
+            <Summary className="mt-4" type="transactions" />
             
-            {/* Filter section */}
-            <div className="flex justify-between items-center mt-8">
-              <Button 
-                variant="outline" 
-                size="sm" 
-                className="flex items-center gap-2"
-                onClick={() => setIsFilterOpen(!isFilterOpen)}
-              >
-                <Filter className="h-4 w-4" />
-                <span>Filter Transactions</span>
-              </Button>
-            </div>
-            
-            {isFilterOpen && (
-              <FilterSection 
-                isOpen={isFilterOpen} 
-                onOpenChange={setIsFilterOpen} 
-              />
-            )}
-            
-            {/* Content based on active tab */}
-            {activeTab === "transactions" ? (
-              <TransactionList />
-            ) : (
-              <LendingList />
-            )}
+            <TransactionList />
           </main>
 
           {/* Add new transaction/lending button */}
@@ -99,30 +44,21 @@ const Index = () => {
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px]">
               <DialogHeader>
-                <DialogTitle>
-                  {activeTab === "transactions" ? "Add Transaction" : "Add Lending Record"}
-                </DialogTitle>
+                <DialogTitle>Add Transaction</DialogTitle>
                 <DialogDescription>
-                  {activeTab === "transactions" 
-                    ? "Add a new income or expense to your budget."
-                    : "Track money you've lent to others or borrowed."
-                  }
+                  Add a new income or expense to your budget.
                 </DialogDescription>
               </DialogHeader>
-              {activeTab === "transactions" ? (
-                <TransactionForm 
-                  inDialog 
-                  onSuccess={() => setIsDialogOpen(false)} 
-                />
-              ) : (
-                <LendingForm />
-              )}
+              <TransactionForm 
+                inDialog 
+                onSuccess={() => setIsDialogOpen(false)} 
+              />
             </DialogContent>
           </Dialog>
 
           {/* Copyright text */}
           <div className="text-center mt-12 text-sm text-gray-500 opacity-30">
-            A Budget Planner app by Maruf Inc
+            A Budget Planner app by Prince X2
           </div>
         </div>
       </div>

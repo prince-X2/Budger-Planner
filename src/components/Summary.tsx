@@ -3,16 +3,16 @@ import React from 'react';
 import { useBudget } from '@/context/BudgetContext';
 import { cn } from "@/lib/utils";
 import Transition from './Transition';
-import { ArrowUp, ArrowDown, DollarSign, HandCoins } from 'lucide-react';
+import { ArrowUp, ArrowDown, IndianRupee, HandCoins } from 'lucide-react';
 
 interface SummaryProps {
   className?: string;
   type?: 'transactions' | 'lending';
 }
 
-const formatter = new Intl.NumberFormat('en-US', {
+const formatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
-  currency: 'USD',
+  currency: 'INR',
   minimumFractionDigits: 2
 });
 
@@ -42,7 +42,7 @@ const Summary: React.FC<SummaryProps> = ({ className, type = 'transactions' }) =
     { 
       title: 'Net Balance', 
       value: netBalance,
-      icon: <DollarSign size={24} className="text-primary" />,
+      icon: <IndianRupee size={24} className="text-primary" />,
       color: 'bg-primary/10 text-foreground border-primary/20'
     }
   ];
